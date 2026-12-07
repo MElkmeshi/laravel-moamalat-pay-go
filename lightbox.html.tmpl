@@ -1,0 +1,88 @@
+<script src="{{.ScriptURL}}"></script>
+<script>
+    if (window.dispatchEvent) {
+        class MoamalatPay {
+            constructor(MID, TID, amount, merchantReference = "", enableCancelEventOnSuccess = true, debug = false) {
+                this.MID = MID;
+                this.TID = TID;
+                this.amount = amount;
+                this.merchantReference = merchantReference;
+                this.enableCancelEventOnSuccess = enableCancelEventOnSuccess;
+                this.debug = debug;
+                this.isCompleteCalled = false;
+            }
+
+            log(data) {
+                if (this.debug) {
+                    console.log(data);
+                }
+            }
+
+            async fetchSecureHash() {
+                const url = new URL({{.SecureKeyURL}}, window.location.href);
+                url.searchParams.set("MID", this.MID);
+                url.searchParams.set("TID", this.TID);
+                url.searchParams.set("amount", this.amount);
+                url.searchParams.set("merchantReference", this.merchantReference);
+                const response = await fetch(url, { headers: { Accept: "application/json" } });
+                if (!response.ok) {
+                    const error = new Error("Failed to fetch secureHash from server. Status: " + response.status);
+                    console.error("An error occurred:", error);
+                    throw error;
+                }
+                return await response.json();
+            }
+
+            async pay(amount = null, merchantReference = null) {
+                if (amount !== null) {
+                    this.amount = amount;
+                }
+                if (merchantReference !== null) {
+                    this.merchantReference = merchantReference;
+                }
+
+                this.log("Starting pay, mode => " + ({{.Production}} ? "production" : "test"));
+
+                const parent_ = this;
+                this.isCompleteCalled = false;
+
+                const secureHashResponse = await this.fetchSecureHash();
+
+                Lightbox.Checkout.configure = {
+                    MID: this.MID,
+                    TID: this.TID,
+                    AmountTrxn: this.amount,
+                    MerchantReference: this.merchantReference,
+                    TrxDateTime: secureHashResponse.DateTimeLocalTrxn,
+                    SecureHash: secureHashResponse.secureHash,
+                    completeCallback: function (data) {
+                        parent_.isCompleteCalled = true;
+                        window.dispatchEvent(new CustomEvent("moamalatCompleted", { detail: data }));
+                        parent_.log({ status: "completed", data });
+                    },
+                    errorCallback: function (error) {
+                        window.dispatchEvent(new CustomEvent("moamalatError", { detail: error }));
+                        parent_.log({ status: "error", error });
+                    },
+                    cancelCallback: function () {
+                        if (!parent_.enableCancelEventOnSuccess && parent_.isCompleteCalled) {
+                            return;
+                        }
+                        window.dispatchEvent(new CustomEvent("moamalatCancel"));
+                        parent_.log({ status: "canceled" });
+                    },
+                };
+
+                Lightbox.Checkout.showLightbox();
+            }
+        }
+
+        window._moamalatPay = new MoamalatPay({{.MID}}, {{.TID}}, 0, "", {{.Cancel}}, {{.Debug}});
+{{- if .Amount}}
+
+        window._moamalatPay.pay({{.Amount}}, {{.Reference}});
+{{- end}}
+    } else {
+        alert("Your browser is too old to support this feature. Please update your browser.");
+    }
+</script>

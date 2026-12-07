@@ -1,0 +1,43 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Verify module files
+        shell: bash
+        run: |
+          go mod tidy -diff
+          go mod verify
+      - name: Check formatting
+        shell: bash
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - name: Lint the core package
+        run: go run honnef.co/go/tools/cmd/staticcheck@latest .
+      - run: go test -race -cover ./...
+      - name: Validate module archive
+        run: go -C scripts/check-module-archive run .
+
+  php-interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regenerate the vectors from the PHP package
+        run: |
+          git clone --depth 1 https://github.com/alifaraun/laravel-moamalat-pay "$RUNNER_TEMP/laravel-moamalat-pay"
+          php scripts/php-vectors/generate.php "$RUNNER_TEMP/laravel-moamalat-pay" > testdata/php_vectors.json
+          git diff --exit-code testdata/php_vectors.json

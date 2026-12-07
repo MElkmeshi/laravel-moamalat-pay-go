@@ -1,0 +1,431 @@
+{
+    "generator": "scripts/php-vectors/generate.php",
+    "checkouts": [
+        {
+            "merchant_id": "10004188779",
+            "terminal_id": "49077229",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "time": 1700000000,
+            "amount": 1000,
+            "merchantReference": "",
+            "result": {
+                "secureHash": "b9af6aac0d5a21bf5a1e14b3743442de08e0a1c2334af0b58f4aa46e2c1e39d2",
+                "DateTimeLocalTrxn": 1700000000
+            }
+        },
+        {
+            "merchant_id": "10004188779",
+            "terminal_id": "49077229",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "time": 1700000001,
+            "amount": 1,
+            "merchantReference": "order-42",
+            "result": {
+                "secureHash": "65494de49fddb4f925b0fd72785199364c8db834183dd3ce6a04639e3fadeb7e",
+                "DateTimeLocalTrxn": 1700000001
+            }
+        },
+        {
+            "merchant_id": "10081014649",
+            "terminal_id": "99179395",
+            "key": "3a488a89b3f7993476c252f017c488bb",
+            "production": true,
+            "time": 1764000000,
+            "amount": 250000,
+            "merchantReference": "طلب-٧",
+            "result": {
+                "secureHash": "e97bee8a1961b03d647d11bb988b7c0180403a28b6afcb3d3c0150be988b9053",
+                "DateTimeLocalTrxn": 1764000000
+            }
+        },
+        {
+            "merchant_id": "10081014649",
+            "terminal_id": "99179395",
+            "key": "3a488a89b3f7993476c252f017c488bb",
+            "production": true,
+            "time": 1764000000,
+            "amount": 999999999999,
+            "merchantReference": "a&b=c",
+            "result": {
+                "secureHash": "62e27af5a719c27b4d35b6850c957a715c76674a19ccf19a40de9485c24e086a",
+                "DateTimeLocalTrxn": 1764000000
+            }
+        },
+        {
+            "merchant_id": "1",
+            "terminal_id": "2",
+            "key": "",
+            "time": 0,
+            "amount": 5,
+            "merchantReference": "",
+            "result": {
+                "secureHash": "70c4406c02c4d24d03dc18045c68f108d6c24e20f321e0930c73b5fe6f5758ca",
+                "DateTimeLocalTrxn": 0
+            }
+        }
+    ],
+    "transactions": [
+        {
+            "merchant_id": "10004188779",
+            "terminal_id": "49077229",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "time": 1700000000,
+            "networkReference": "224601434990",
+            "merchantReference": "",
+            "request": {
+                "url": "https://tnpg.moamalat.net/cube/paylink.svc/api/FilterTransactions",
+                "body": {
+                    "NetworkReference": "224601434990",
+                    "MerchantReference": "",
+                    "TerminalId": "49077229",
+                    "MerchantId": "10004188779",
+                    "DisplayLength": 1,
+                    "DisplayStart": 0,
+                    "DateTimeLocalTrxn": 1700000000,
+                    "SecureHash": "8acddd4521e654c49db01c9b007ad9dd72172b190c841e9db71bfe91f2acc7e3"
+                }
+            },
+            "checkApproved": {
+                "none": true,
+                "amount": true,
+                "wrongAmount": false,
+                "card": true,
+                "wrongCard": false
+            }
+        },
+        {
+            "merchant_id": "10081014649",
+            "terminal_id": "99179395",
+            "key": "3a488a89b3f7993476c252f017c488bb",
+            "production": true,
+            "time": 1764000000,
+            "networkReference": "",
+            "merchantReference": "475217323",
+            "request": {
+                "url": "https://npg.moamalat.net/cube/paylink.svc/api/FilterTransactions",
+                "body": {
+                    "NetworkReference": "",
+                    "MerchantReference": "475217323",
+                    "TerminalId": "99179395",
+                    "MerchantId": "10081014649",
+                    "DisplayLength": 1,
+                    "DisplayStart": 0,
+                    "DateTimeLocalTrxn": 1764000000,
+                    "SecureHash": "d6e84a2be958dfd09ed56f2e766570871dd9320796d4378a9bc014d2370d361f"
+                }
+            },
+            "checkApproved": {
+                "none": true,
+                "amount": true,
+                "wrongAmount": false,
+                "card": true,
+                "wrongCard": false
+            }
+        },
+        {
+            "merchant_id": "10004188779",
+            "terminal_id": "49077229",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "time": 1700000123,
+            "networkReference": "224601434990",
+            "merchantReference": "475217323",
+            "request": {
+                "url": "https://tnpg.moamalat.net/cube/paylink.svc/api/FilterTransactions",
+                "body": {
+                    "NetworkReference": "224601434990",
+                    "MerchantReference": "475217323",
+                    "TerminalId": "49077229",
+                    "MerchantId": "10004188779",
+                    "DisplayLength": 1,
+                    "DisplayStart": 0,
+                    "DateTimeLocalTrxn": 1700000123,
+                    "SecureHash": "dd3da50e557e89a775ca215fd26fd95636d737239b14f706640dbf1b9fe050df"
+                }
+            },
+            "checkApproved": {
+                "none": true,
+                "amount": true,
+                "wrongAmount": false,
+                "card": true,
+                "wrongCard": false
+            }
+        }
+    ],
+    "refunds": [
+        {
+            "merchant_id": "10004188779",
+            "terminal_id": "49077229",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "time": 1700000000,
+            "method": "refundBySystemReference",
+            "reference": "1233114",
+            "amount": 10,
+            "request": {
+                "url": "https://tnpg.moamalat.net/cube/paylink.svc/api/RefundTransaction",
+                "body": {
+                    "TerminalId": "49077229",
+                    "MerchantId": "10004188779",
+                    "DateTimeLocalTrxn": 1700000000,
+                    "SecureHash": "8acddd4521e654c49db01c9b007ad9dd72172b190c841e9db71bfe91f2acc7e3",
+                    "SystemReference": "1233114",
+                    "AmountTrxn": 10
+                }
+            },
+            "refNumber": "1301681"
+        },
+        {
+            "merchant_id": "10081014649",
+            "terminal_id": "99179395",
+            "key": "3a488a89b3f7993476c252f017c488bb",
+            "production": true,
+            "time": 1764000000,
+            "method": "refundByNetworkReference",
+            "reference": "223414600869",
+            "amount": 1000,
+            "request": {
+                "url": "https://npg.moamalat.net/cube/paylink.svc/api/RefundTransaction",
+                "body": {
+                    "TerminalId": "99179395",
+                    "MerchantId": "10081014649",
+                    "DateTimeLocalTrxn": 1764000000,
+                    "SecureHash": "d6e84a2be958dfd09ed56f2e766570871dd9320796d4378a9bc014d2370d361f",
+                    "NetworkReference": "223414600869",
+                    "AmountTrxn": 1000
+                }
+            },
+            "refNumber": "1301681"
+        }
+    ],
+    "notifications": [
+        {
+            "name": "fixture",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\n  \"MerchantId\": \"10004188779\",\n  \"TerminalId\": \"49077229\",\n  \"DateTimeLocalTrxn\": \"20220903014410\",\n  \"AuthorizationDateTime\": \"20220903014409\",\n  \"SecureHash\": \"5C919EA5A619D33101AA761B8DFB332C8993C867CB8E5E567770185B71ED72E6\",\n  \"TxnType\": 1,\n  \"Message\": \"Approved\",\n  \"PaidThrough\": \"Card\",\n  \"SystemReference\": \"1233317\",\n  \"NetworkReference\": \"224601434990\",\n  \"MerchantReference\": \"475217323\",\n  \"Amount\": \"1000\",\n  \"Tip\": \"0\",\n  \"Currency\": \"434\",\n  \"PayerAccount\": \"639499XXXXXX2740\",\n  \"PayerName\": \"MS\",\n  \"ActionCode\": \"00\",\n  \"SID\": null,\n  \"Token\": null,\n  \"Email\": null,\n  \"Status\": \"Success\",\n  \"CustomerMobile\": null,\n  \"MessageCustomer\": null,\n  \"MerchantCustomerId\": null,\n  \"CurrencyTwo\": null,\n  \"CurrencyTwoValue\": null,\n  \"AdditionalFees\": \"0\",\n  \"OriginalTxnId\": \"0\"\n}\n",
+            "verified": true
+        },
+        {
+            "name": "wrong hash",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"SecureHash\":\"Invaild hash for testing unverfied\",\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"AuthorizationDateTime\":\"20220903014409\",\"TxnType\":1,\"Message\":\"Approved\",\"PaidThrough\":\"Card\",\"SystemReference\":\"1233317\",\"NetworkReference\":\"224601434990\",\"MerchantReference\":\"475217323\",\"Amount\":\"1000\",\"Tip\":\"0\",\"Currency\":\"434\",\"PayerAccount\":\"639499XXXXXX2740\",\"PayerName\":\"MS\",\"ActionCode\":\"00\",\"SID\":null,\"Token\":null,\"Email\":null,\"Status\":\"Success\",\"CustomerMobile\":null,\"MessageCustomer\":null,\"MerchantCustomerId\":null,\"CurrencyTwo\":null,\"CurrencyTwoValue\":null,\"AdditionalFees\":\"0\",\"OriginalTxnId\":\"0\"}",
+            "verified": false
+        },
+        {
+            "name": "missing hash",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":\"1000\",\"Currency\":\"434\"}",
+            "verified": false
+        },
+        {
+            "name": "lowercase hash",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"SecureHash\":\"5c919ea5a619d33101aa761b8dfb332c8993c867cb8e5e567770185b71ed72e6\",\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":\"1000\",\"Currency\":\"434\"}",
+            "verified": true
+        },
+        {
+            "name": "integer amount",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"MerchantId\":10004188779,\"TerminalId\":49077229,\"DateTimeLocalTrxn\":20220903014410,\"Amount\":1000,\"Currency\":434,\"SecureHash\":\"5C919EA5A619D33101AA761B8DFB332C8993C867CB8E5E567770185B71ED72E6\"}",
+            "verified": true
+        },
+        {
+            "name": "decimal amount",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":1000.50,\"Currency\":\"434\",\"SecureHash\":\"5C0E2E9F02857AA02AD9E7CC1DF1FAF8CDEABA6415D00E0EDA1D1AF4E54765A8\"}",
+            "verified": true
+        },
+        {
+            "name": "exponent amount",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":1e20,\"Currency\":\"434\",\"SecureHash\":\"7C6640713044D829A4E754E2181262A1983F38B214E3924F2EAF9BE4EDD60AAA\"}",
+            "verified": true
+        },
+        {
+            "name": "null fields",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"Amount\":null,\"Currency\":null,\"SecureHash\":\"EA5C122A862CF311D8E15747C4BCEF8459D2DAB1C6A05D80EC71957DCCB8B4E1\"}",
+            "verified": true
+        },
+        {
+            "name": "boolean field",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":true,\"Currency\":false,\"SecureHash\":\"4BEEDBC9B22E340A260E049E9969CD39970F5FB4A5C7B6B0E95D75A534542D5D\"}",
+            "verified": true
+        },
+        {
+            "name": "odd length key",
+            "key": "abc",
+            "body": "{\"SecureHash\":\"86BAF55AC065788F0EFECF30D2642C2EFFCF3CD3795DD6FC6783B92C286F3058\",\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":\"1000\",\"Currency\":\"434\"}",
+            "verified": true
+        },
+        {
+            "name": "empty key",
+            "key": "",
+            "body": "{\"SecureHash\":\"6EF8CE75F69546CCE220ECD76C820F1F2D425C49F665411998CFC0CCF5511B5E\",\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":\"1000\",\"Currency\":\"434\"}",
+            "verified": true
+        },
+        {
+            "name": "illegal key",
+            "key": "zz12",
+            "body": "{\"SecureHash\":\"A25C232A404FC8ACD989E30CB28C9D764EE019A62DD652A14DE5A4FEC9AAAD9A\",\"MerchantId\":\"10004188779\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":\"1000\",\"Currency\":\"434\"}",
+            "verified": false
+        },
+        {
+            "name": "unicode",
+            "key": "39353638663431622D303136622D343235322D623330632D383361633838383965373965",
+            "body": "{\"MerchantId\":\"\\u062a\\u0627\\u062c\\u0631\",\"TerminalId\":\"49077229\",\"DateTimeLocalTrxn\":\"20220903014410\",\"Amount\":\"1000\",\"Currency\":\"434\",\"SecureHash\":\"7454535891A2B7FAFA1D73A1BFD9FA3C49E326177E4B23E0839BD79F15D5901E\"}",
+            "verified": true
+        }
+    ],
+    "strings": [
+        {
+            "json": "0",
+            "string": "0"
+        },
+        {
+            "json": "-0",
+            "string": "0"
+        },
+        {
+            "json": "100",
+            "string": "100"
+        },
+        {
+            "json": "1000.0",
+            "string": "1000"
+        },
+        {
+            "json": "1000.50",
+            "string": "1000.5"
+        },
+        {
+            "json": "0.1",
+            "string": "0.1"
+        },
+        {
+            "json": "1e2",
+            "string": "100"
+        },
+        {
+            "json": "1e20",
+            "string": "1.0E+20"
+        },
+        {
+            "json": "1e-5",
+            "string": "1.0E-5"
+        },
+        {
+            "json": "0.00001234",
+            "string": "1.234E-5"
+        },
+        {
+            "json": "1.23456789012345678",
+            "string": "1.2345678901235"
+        },
+        {
+            "json": "123456789012345.0",
+            "string": "1.2345678901234E+14"
+        },
+        {
+            "json": "99999999999999",
+            "string": "99999999999999"
+        },
+        {
+            "json": "99999999999999.5",
+            "string": "1.0E+14"
+        },
+        {
+            "json": "12345678901234567890",
+            "string": "1.2345678901235E+19"
+        },
+        {
+            "json": "-1.5",
+            "string": "-1.5"
+        },
+        {
+            "json": "-0.0",
+            "string": "-0"
+        },
+        {
+            "json": "3.14159265358979",
+            "string": "3.1415926535898"
+        },
+        {
+            "json": "true",
+            "string": "1"
+        },
+        {
+            "json": "false",
+            "string": ""
+        },
+        {
+            "json": "null",
+            "string": ""
+        },
+        {
+            "json": "\"text\"",
+            "string": "text"
+        },
+        {
+            "json": "[1]",
+            "string": "Array"
+        },
+        {
+            "json": "{\"a\":1}",
+            "string": "Array"
+        }
+    ],
+    "integers": [
+        {
+            "value": "1000",
+            "valid": true
+        },
+        {
+            "value": "+5",
+            "valid": true
+        },
+        {
+            "value": "-5",
+            "valid": true
+        },
+        {
+            "value": "0",
+            "valid": true
+        },
+        {
+            "value": "01",
+            "valid": false
+        },
+        {
+            "value": "1.0",
+            "valid": false
+        },
+        {
+            "value": "1e3",
+            "valid": false
+        },
+        {
+            "value": " 7",
+            "valid": true
+        },
+        {
+            "value": "7 ",
+            "valid": true
+        },
+        {
+            "value": "abc",
+            "valid": false
+        },
+        {
+            "value": "",
+            "valid": false
+        },
+        {
+            "value": "9223372036854775807",
+            "valid": true
+        },
+        {
+            "value": "9223372036854775808",
+            "valid": false
+        }
+    ]
+}
